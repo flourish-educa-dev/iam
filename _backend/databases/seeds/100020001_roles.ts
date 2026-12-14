@@ -123,4 +123,40 @@ export async function seed(knex: Knex): Promise<void> {
       '_app': 'learning',
     },
   });
+
+  // E-Dokumen Module Roles
+  await db.auth.table("roles").create({
+    name: 'Admin',
+    code: 'document|admin',
+    is_system: true,
+    permissions: {
+      '_app': 'document',
+      'document@berkas': ['read', 'create', 'update', 'delete'],
+      'document@folder': ['read', 'create', 'update', 'delete'],
+      'document@hak-akses': ['read', 'manage'],
+    },
+  });
+
+  await db.auth.table("roles").create({
+    name: 'Guru',
+    code: 'document|guru',
+    is_system: true,
+    permissions: {
+      '_app': 'document',
+      'document@berkas': ['read', 'create', 'update'],
+      'document@folder': ['read', 'create'],
+      'document@hak-akses': ['read'],
+    },
+  });
+
+  await db.auth.table("roles").create({
+    name: 'Siswa',
+    code: 'document|siswa',
+    is_system: true,
+    permissions: {
+      '_app': 'document',
+      'document@berkas': ['read'],
+      'document@folder': ['read'],
+    },
+  });
 }

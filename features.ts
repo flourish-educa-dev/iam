@@ -438,6 +438,39 @@ export const features: FeaturePermissionItem[] = [
       { key: 'read', label: 'Akses Tugas' },
     ],
   },
+
+  // E-Dokumen
+  {
+    key: 'document@berkas',
+    name: 'Repositori Berkas',
+    homePath: '/document',
+    optionAccesses: [
+      { key: 'read', label: 'Melihat & Mengunduh' },
+      { key: 'create', label: 'Mengunggah Berkas' },
+      { key: 'update', label: 'Mengubah Metadata' },
+      { key: 'delete', label: 'Menghapus Berkas' },
+    ],
+  },
+  {
+    key: 'document@folder',
+    name: 'Direktori & Folder',
+    homePath: '/document',
+    optionAccesses: [
+      { key: 'read', label: 'Melihat Folder' },
+      { key: 'create', label: 'Membuat Folder' },
+      { key: 'update', label: 'Mengubah Folder' },
+      { key: 'delete', label: 'Menghapus Folder' },
+    ],
+  },
+  {
+    key: 'document@hak-akses',
+    name: 'Hak Akses Berkas',
+    homePath: '/document',
+    optionAccesses: [
+      { key: 'read', label: 'Melihat Akses' },
+      { key: 'manage', label: 'Mengelola Hak Akses Pengguna' },
+    ],
+  },
 ];
 
 export default features;
